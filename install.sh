@@ -39,7 +39,7 @@ if [ "${IS_UPDATE}" -eq 1 ]; then
   echo ""
   echo "  docker-compose.yml updated."
   echo "  Restart with:"
-  echo "    cd ${INSTALL_DIR} && docker-compose up -d --build --build"
+  echo "    cd ${INSTALL_DIR} && docker-compose up -d --build"
 else
   if [ "${STANDALONE}" -eq 1 ]; then
     echo ""
