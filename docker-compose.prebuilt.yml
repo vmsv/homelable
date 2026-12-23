@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   backend:
-    image: ghcr.io/vmsv/homelable-backend:latest
+    image: ghcr.io/vmsv/homelable-backend:4.0.0
     restart: unless-stopped
     env_file:
       - .env
@@ -23,7 +23,7 @@ services:
     # network_mode: host
 
   frontend:
-    image: ghcr.io/vmsv/homelable-frontend:latest
+    image: ghcr.io/vmsv/homelable-frontend:4.0.0
     restart: unless-stopped
     ports:
       - "3000:80"
@@ -40,7 +40,7 @@ services:
     #   - "host.docker.internal:host-gateway"
 
   mcp:
-    image: ghcr.io/vmsv/homelable-mcp:latest
+    image: ghcr.io/vmsv/homelable-mcp:4.0.0
     restart: unless-stopped
     ports:
       - "8001:8001"
