@@ -2,7 +2,11 @@ version: "3.8"
 
 services:
   frontend:
-    image: ghcr.io/vmsv/homelable-frontend-standalone:4.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_STANDALONE: "true"
     restart: unless-stopped
     ports:
       - "3000:80"
