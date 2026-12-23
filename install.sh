@@ -31,7 +31,7 @@ cd "${INSTALL_DIR}"
 if [ "${STANDALONE}" -eq 1 ]; then
   curl -fsSL "${RAW}/docker-compose.standalone.yml" -o docker-compose.yml
 else
-  curl -fsSL "${RAW}/docker-compose.prebuilt.yml" -o docker-compose.yml
+  curl -fsSL "${RAW}/docker-compose.yml" -o docker-compose.yml
   curl -fsSL "${RAW}/.env.example" -o .env.example
 fi
 
@@ -39,7 +39,7 @@ if [ "${IS_UPDATE}" -eq 1 ]; then
   echo ""
   echo "  docker-compose.yml updated."
   echo "  Restart with:"
-  echo "    cd ${INSTALL_DIR} && docker-compose pull && docker-compose up -d"
+  echo "    cd ${INSTALL_DIR} && docker-compose up -d --build --build"
 else
   if [ "${STANDALONE}" -eq 1 ]; then
     echo ""
