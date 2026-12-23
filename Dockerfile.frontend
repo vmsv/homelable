@@ -1,7 +1,7 @@
 # Stage 1: build
 # Use the native build platform so npm ci never runs under QEMU emulation.
 # The build output (static HTML/JS/CSS) is platform-independent.
-# node:20-slim (Debian/glibc) avoids lightningcss musl binary resolution issues on Alpine.
+# node:20.18.3-bookworm-slim (Debian/glibc) avoids lightningcss musl binary resolution issues on Alpine.
 FROM --platform=$BUILDPLATFORM node:20-slim AS builder
 
 ARG VITE_STANDALONE=false
@@ -22,7 +22,7 @@ COPY VERSION ../VERSION
 RUN npm run build
 
 # Stage 2: serve
-FROM nginx:alpine
+FROM nginx:1.27.4-alpine
 
 COPY --from=builder /app/dist /tmp/dist
 
