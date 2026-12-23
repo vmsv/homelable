@@ -66,8 +66,6 @@ docker-compose up -d --build
 
 Compose files use format 3.8 for legacy Docker Compose V1 compatibility. Compose V1 is end-of-life; use it only where that legacy client is required.
 
-`docker-compose.prebuilt.yml` is retained only for backwards compatibility. New installs do not use or require it.
-
 ---
 
 ## Scanning from Docker — MAC addresses
