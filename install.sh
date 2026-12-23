@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="Pouzor/homelable"
+REPO="vmsv/homelable"
 INSTALL_DIR="${HOMELABLE_DIR:-homelable}"
 RAW="https://raw.githubusercontent.com/${REPO}/main"
 STANDALONE=0
@@ -39,14 +39,14 @@ if [ "${IS_UPDATE}" -eq 1 ]; then
   echo ""
   echo "  docker-compose.yml updated."
   echo "  Restart with:"
-  echo "    cd ${INSTALL_DIR} && docker compose pull && docker compose up -d"
+  echo "    cd ${INSTALL_DIR} && docker-compose pull && docker-compose up -d"
 else
   if [ "${STANDALONE}" -eq 1 ]; then
     echo ""
     echo "  Standalone mode: no backend, no login, canvas saves to browser localStorage."
     echo ""
     echo "  Run:"
-    echo "    cd ${INSTALL_DIR} && docker compose up -d"
+    echo "    cd ${INSTALL_DIR} && docker-compose up -d"
   else
     if [ ! -f .env ]; then
       cp .env.example .env
@@ -57,7 +57,7 @@ else
     echo "    - Change AUTH_PASSWORD_HASH before exposing on a network"
     echo ""
     echo "  Run:"
-    echo "    cd ${INSTALL_DIR} && docker compose up -d"
+    echo "    cd ${INSTALL_DIR} && docker-compose up -d"
   fi
   echo ""
   echo "  Open http://localhost:3000"
