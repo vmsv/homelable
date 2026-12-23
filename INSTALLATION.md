@@ -3,8 +3,8 @@
 ## Quick Start — Docker
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Pouzor/homelable/main/install.sh | bash
-cd homelable && docker compose up -d
+curl -fsSL https://raw.githubusercontent.com/vmsv/homelable/main/install.sh | bash
+cd homelable && docker-compose up -d
 ```
 
 Open **http://localhost:3000** — login with `admin` / `admin`.
@@ -13,7 +13,7 @@ Open **http://localhost:3000** — login with `admin` / `admin`.
 >
 Generate a new hash: 
 ```bash 
-docker compose exec backend python -c 'import bcrypt; print(bcrypt.hashpw(b"yourpassword", bcrypt.gensalt()).decode())'
+docker-compose exec backend python -c 'import bcrypt; print(bcrypt.hashpw(b"yourpassword", bcrypt.gensalt()).decode())'
 ```
 
 
@@ -21,14 +21,14 @@ docker compose exec backend python -c 'import bcrypt; print(bcrypt.hashpw(b"your
  - **`.env` file** (recommended): wrap the hash in single quotes → `AUTH_PASSWORD_HASH='$2b$12$...'`
  - **`docker-compose.yml` `environment:` block**: escape every `$` as `$$` — use this command to generate a pre-escaped hash:
    ```bash
-   docker compose exec backend python -c 'import bcrypt; print(bcrypt.hashpw(b"yourpassword", bcrypt.gensalt()).decode().replace("$", "$$"))'
+   docker-compose exec backend python -c 'import bcrypt; print(bcrypt.hashpw(b"yourpassword", bcrypt.gensalt()).decode().replace("$", "$$"))'
    ```
 
 ## Quick Start — Frontend only
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Pouzor/homelable/main/install.sh | bash -s -- --standalone
-cd homelable && docker compose up -d
+curl -fsSL https://raw.githubusercontent.com/vmsv/homelable/main/install.sh | bash -s -- --standalone
+cd homelable && docker-compose up -d
 ```
 
 ## Update (Docker)
@@ -36,32 +36,39 @@ cd homelable && docker compose up -d
 Re-run the install script — it detects an existing install and only updates `docker-compose.yml`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Pouzor/homelable/main/install.sh | bash
-cd homelable && docker compose pull && docker compose up -d
+curl -fsSL https://raw.githubusercontent.com/vmsv/homelable/main/install.sh | bash
+cd homelable && docker-compose up -d --build
 ```
 
-## Pre-built Docker images
+## Local Docker builds
 
-The quick starts above never build anything — `install.sh` writes `docker-compose.prebuilt.yml` (or `docker-compose.standalone.yml` with `--standalone`) as your `docker-compose.yml`, and both pull ready-made images. They are published to the GitHub Container Registry on every push to `main` and every `v*` tag, for `linux/amd64` and `linux/arm64`:
-
-| Image | Contents |
-|---|---|
-| [`ghcr.io/pouzor/homelable-backend`](https://github.com/Pouzor/homelable/pkgs/container/homelable-backend) | FastAPI API, scanner, status checker |
-| [`ghcr.io/pouzor/homelable-frontend`](https://github.com/Pouzor/homelable/pkgs/container/homelable-frontend) | React SPA behind nginx, proxying `/api` to the backend |
-| [`ghcr.io/pouzor/homelable-frontend-standalone`](https://github.com/Pouzor/homelable/pkgs/container/homelable-frontend-standalone) | Same SPA built with `VITE_STANDALONE=true` — no backend, canvases in `localStorage` |
-| [`ghcr.io/pouzor/homelable-mcp`](https://github.com/Pouzor/homelable/pkgs/container/homelable-mcp) | MCP server exposing the canvas to AI clients |
-
-Tags: `latest` (tip of `main`), plus `X.Y.Z` and `X.Y` for releases.
-
-To wire it up by hand instead of using `install.sh`:
+Homelable builds every image locally on the target machine. No container registry, published image, registry login, or image pull is required. The installer downloads the Compose files and `.env.example`; Docker Compose builds the backend, frontend, and MCP images from source.
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/Pouzor/homelable/main/docker-compose.prebuilt.yml
-curl -fsSL https://raw.githubusercontent.com/Pouzor/homelable/main/.env.example -o .env
-docker compose -f docker-compose.prebuilt.yml up -d
+git clone https://github.com/vmsv/homelable.git
+cd homelable
+cp .env.example .env
+docker-compose up -d --build
 ```
 
-Update the same way: `docker compose -f docker-compose.prebuilt.yml pull && … up -d`.
+For the standalone frontend-only build:
+
+```bash
+docker-compose -f docker-compose.standalone.yml up -d --build
+```
+
+To update, pull the source repository and rebuild locally:
+
+```bash
+git pull
+docker-compose up -d --build
+```
+
+Compose files use format 3.8 for legacy Docker Compose V1 compatibility. Compose V1 is end-of-life; use it only where that legacy client is required.
+
+`docker-compose.prebuilt.yml` is retained only for backwards compatibility. New installs do not use or require it.
+
+---
 
 ## Scanning from Docker — MAC addresses
 
@@ -85,7 +92,7 @@ uncomment:
     network_mode: host
 ```
 
-then `docker compose up -d`. Caveats:
+then `docker-compose up -d`. Caveats:
 
 - **Linux only.** On Docker Desktop for macOS and Windows the containers run
   inside a VM, so host networking still does not reach your physical LAN. There
@@ -131,10 +138,10 @@ extra shim interface.
 `docker-compose.yml` at the repo root builds the images locally instead of pulling them — use it for development, or to run a patched tree.
 
 ```bash
-git clone https://github.com/Pouzor/homelable.git
+git clone https://github.com/vmsv/homelable.git
 cd homelable
 cp .env.example .env
-docker compose up -d
+docker-compose up -d
 ```
 
 ---
@@ -171,7 +178,7 @@ anything if either is missing:
   more memory or add swap for the install; the running app needs far less.
 
 ```bash
-git clone https://github.com/Pouzor/homelable.git /opt/homelable
+git clone https://github.com/vmsv/homelable.git /opt/homelable
 sudo bash /opt/homelable/scripts/install-baremetal.sh
 ```
 
@@ -184,7 +191,7 @@ into `INSTALL_DIR` when that directory is empty. Piped into `bash` there is no
 terminal to prompt on, so pass the two answers as environment variables:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Pouzor/homelable/main/scripts/install-baremetal.sh \
+curl -fsSL https://raw.githubusercontent.com/vmsv/homelable/main/scripts/install-baremetal.sh \
   | sudo ADMIN_PASSWORD=hunter2 SCANNER_RANGES='["192.168.1.0/24"]' bash
 ```
 
@@ -334,7 +341,7 @@ it cannot be a runtime setting. Changing it means rebuilding the frontend.
 # in .env, next to the backend settings
 VITE_BASE_PATH=/homelab/
 
-docker compose build frontend && docker compose up -d
+docker-compose build frontend && docker-compose up -d
 ```
 
 Homelable then answers on `http://<host>:3000/homelab/`. The generated nginx
