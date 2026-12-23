@@ -13,7 +13,7 @@
 #
 # Optional env vars (override defaults / skip the matching prompt):
 #   INSTALL_DIR     repo root (default: /opt/homelable)
-#   REPO_URL        clone URL if $INSTALL_DIR is empty (default: https://github.com/Pouzor/homelable.git)
+#   REPO_URL        clone URL if $INSTALL_DIR is empty (default: https://github.com/vmsv/homelable.git)
 #   REPO_REF        branch/tag/commit when cloning (default: main)
 #   SERVICE_USER    systemd User= (default: homelable)
 #   BACKEND_PORT    uvicorn listen port, loopback only (default: 8000)
@@ -36,7 +36,7 @@
 set -euo pipefail
 
 INSTALL_DIR="${INSTALL_DIR:-/opt/homelable}"
-REPO_URL="${REPO_URL:-https://github.com/Pouzor/homelable.git}"
+REPO_URL="${REPO_URL:-https://github.com/vmsv/homelable.git}"
 REPO_REF="${REPO_REF:-main}"
 SERVICE_USER="${SERVICE_USER:-homelable}"
 SERVICE_NAME="homelable"
